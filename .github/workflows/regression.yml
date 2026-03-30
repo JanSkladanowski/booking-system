@@ -1,0 +1,28 @@
+# ── Regression Suite ───────────────────────────────────────────────────────────
+# Runs full regression suite on DEV and UAT.
+# Triggered: scheduled (daily) or manually via workflow_dispatch.
+# Tags: @regression @env-dev-uat
+#
+# TODO: Implement with ci-cd-pipeline skill.
+
+name: Regression Suite
+
+on:
+  schedule:
+    - cron: "0 2 * * *"   # Daily at 02:00 UTC
+  workflow_dispatch:
+    inputs:
+      env:
+        description: "Target environment"
+        required: true
+        default: "dev"
+        type: choice
+        options: [dev, uat]
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Placeholder — implement with ci-cd-pipeline skill
+        run: echo "Regression — to be implemented"

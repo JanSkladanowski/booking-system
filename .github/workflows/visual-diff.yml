@@ -1,0 +1,22 @@
+# ── Visual Diff ────────────────────────────────────────────────────────────────
+# Runs pixel-diff screenshot tests on UAT ONLY.
+# On failure: soft report (does NOT block pipeline) + diff PNG as PR comment.
+# Baseline screenshots stored in: tests/e2e/visual/src/test/resources/screenshots/baseline/
+#
+# TODO: Implement with ci-cd-pipeline skill.
+
+name: Visual Diff (UAT)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"   # Every Monday at 03:00 UTC (after UAT deploy)
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    environment: uat
+    steps:
+      - uses: actions/checkout@v4
+      - name: Placeholder — implement with ci-cd-pipeline skill
+        run: echo "Visual Diff — to be implemented"

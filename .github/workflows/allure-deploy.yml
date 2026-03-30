@@ -1,0 +1,26 @@
+# ── Allure Report Deploy ───────────────────────────────────────────────────────
+# Aggregates Allure results from all test layers and publishes to GitHub Pages.
+# Triggered by: regression.yml and visual-diff.yml on completion.
+#
+# TODO: Implement with ci-cd-pipeline skill.
+
+name: Allure Report Deploy
+
+on:
+  workflow_run:
+    workflows: ["Regression Suite", "Visual Diff (UAT)"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Placeholder — implement with ci-cd-pipeline skill
+        run: echo "Allure Deploy — to be implemented"

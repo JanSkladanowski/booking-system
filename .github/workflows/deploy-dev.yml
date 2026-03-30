@@ -1,0 +1,22 @@
+# ── Deploy DEV ─────────────────────────────────────────────────────────────────
+# Triggers on merge to `develop` branch.
+# 1. Runs unit tests (pytest)
+# 2. Deploys backend + frontend to DEV environment (Railway/Render)
+# 3. Runs smoke tests post-deploy (@smoke @env-all)
+#
+# TODO: Implement when first feature + CI/CD pipeline is ready.
+
+name: Deploy DEV
+
+on:
+  push:
+    branches: [develop]
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+      - name: Placeholder — implement with ci-cd-pipeline skill
+        run: echo "Deploy DEV — to be implemented"

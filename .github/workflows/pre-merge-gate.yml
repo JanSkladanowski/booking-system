@@ -1,0 +1,21 @@
+# ── Pre-Merge Gate ─────────────────────────────────────────────────────────────
+# Runs on every PR → blocks merge on failure.
+# Scope: unit tests + smoke API + smoke E2E functional (fast, ~5 min)
+# Tags: @pre-merge + @smoke
+#
+# TODO: Implement when first feature is ready.
+# See: ci-cd-pipeline skill for full implementation.
+
+name: Pre-Merge Gate
+
+on:
+  pull_request:
+    branches: [develop, main, "release/*"]
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Placeholder — implement with ci-cd-pipeline skill
+        run: echo "Pre-merge gate — to be implemented"
